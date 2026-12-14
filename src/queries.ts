@@ -23,13 +23,19 @@ export const createContributedRepoQuery = (username: string) => `
   }
 `;
 
-export const createCommittedDateQuery = (id: string, name: string, owner: string, after?: string | null) => `
+export const createCommittedDateQuery = (
+  id: string,
+  name: string,
+  owner: string,
+  since: string,
+  after?: string | null,
+) => `
   query {
     repository(owner: "${owner}", name: "${name}") {
       defaultBranchRef {
         target {
           ... on Commit {
-            history(first: 100, author: { id: "${id}" }${after ? `, after: "${after}"` : ''}) {
+            history(first: 100, since: "${since}", author: { id: "${id}" }${after ? `, after: "${after}"` : ''}) {
               pageInfo {
                 hasNextPage
                 endCursor

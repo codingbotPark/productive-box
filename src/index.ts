@@ -29,6 +29,13 @@ interface Edge {
 }
 
 /**
+ * Only count commits from the last year (same window as the profile's contribution graph).
+ */
+const since = new Date();
+since.setFullYear(since.getFullYear() - 1);
+const SINCE = since.toISOString();
+
+/**
  * Read every page of the commit history (100 commits per page),
  * so repositories with more than 100 commits are fully counted.
  */
@@ -41,7 +48,7 @@ async function fetchAllCommitPages(id: string, name: string, owner: string): Pro
   let after: string | null = null;
 
   for (let page = 0; page < MAX_PAGES_PER_REPO; page++) {
-    const response = await githubQuery(createCommittedDateQuery(id, name, owner, after));
+    const response = await githubQuery(createCommittedDateQuery(id, name, owner, SINCE, after));
     pages.push(response);
 
     const pageInfo = response?.data?.repository?.defaultBranchRef?.target?.history?.pageInfo;
