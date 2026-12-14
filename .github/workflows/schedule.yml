@@ -1,17 +1,19 @@
 name: Update gist
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - master
+  repository_dispatch:
+    types: [build-event]
   schedule:
-    - cron: "0 0 * * *"
+    # 6시간마다 (정각은 GitHub 예약 실행이 몰려 몇 시간씩 밀려서 17분에 실행)
+    - cron: "17 */6 * * *"
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
 jobs:
   update-gist:
     runs-on: ubuntu-latest
     steps:
       - name: Update gist
-        uses: maxam2017/productive-box@master
+        # 원본(maxam2017) 대신 이 포크의 코드를 실행 (커밋 100개 제한 해제)
+        uses: codingbotPark/productive-box@master
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
